@@ -31,26 +31,27 @@ const PLAYLIST_LINKS = {
  * Initializes the page on load
  */
 document.addEventListener("DOMContentLoaded", () => {
-    setTimeout(() => { updateDisplay(); }, 10); // Add a small delay so this starts initializing after the base
-    moveToCurrentYear();
-    setActiveYearButton();
-    grayOutYearButtons();
-    updateYearIncDecButtons();
-
-    setActiveListButton();
-    grayOutListButtons();
+    setTimeout(() => { 
+        parseUrl();
+        moveToYear(currentYear);
+        setActiveYearButton();
+        grayOutYearButtons();
+        updateYearIncDecButtons();
+        setActiveListButton();
+        grayOutListButtons();
+    }, 10); // Add a small delay so this starts initializing after the base
 });
 
 /**
  * Moves the year selector to contain the current year
  */
-function moveToCurrentYear() {
+function moveToYear(yearToMoveTo) {
     let yearButtons = document.querySelectorAll(".year-button");
     let leftYear = yearButtons[0].innerHTML;
     let rightYear = yearButtons[yearButtons.length - 1].innerHTML;
     
-    while (!(leftYear <= currentYear && currentYear <= rightYear)) {
-        let sign = (currentYear < leftYear) ? -1 : 1;
+    while (!(leftYear <= yearToMoveTo && yearToMoveTo <= rightYear)) {
+        let sign = (yearToMoveTo < leftYear) ? -1 : 1;
         changeListedYears(sign);
         leftYear = yearButtons[0].innerHTML;
         rightYear = yearButtons[yearButtons.length - 1].innerHTML;
@@ -104,6 +105,9 @@ function updateDisplay() {
 
     grayOutYearButtons();
     grayOutListButtons();
+
+    // Encode display data into URL
+    encodeUrl();
 }
 
 window.addEventListener("resize", () => {
@@ -343,6 +347,7 @@ function search(toSearch) {
 
     // Update the display to only show the search area
     currentList = "Search";
+    encodeUrl(toSearch);
     updateDisplay();
 }
 
@@ -352,3 +357,41 @@ document.getElementById("searchbox").addEventListener("keyup", function(e) {
         this.value = "";
     }
 });
+
+
+
+/*-- ================================================ --->
+<---                  URL EN/DECODING                 --->
+<--- ================================================ --*/
+/**
+ * Encode the year/list into the URL
+ */
+function encodeUrl(searchValue = null) {
+    let newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + "?year=" + currentYear + "&list=" + currentList.toLowerCase();
+    if (currentList == "Search") {
+        newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + "?search=" + searchValue;
+    }
+    window.history.pushState({ path: newUrl }, '', newUrl);
+}
+
+/**
+ * Parses the current URL and goes to the appropriate recipe
+ */
+function parseUrl() {
+    let urlParams = new URLSearchParams(window.location.search);
+    let year = urlParams.get("year");
+    let list = urlParams.get("list");
+    let searchValue = urlParams.get("search");
+
+    if (year && list) {
+        currentYear = year;
+        currentList = list.charAt(0).toUpperCase() + list.slice(1);
+        updateDisplay();
+    }
+    else if (searchValue) {
+        search(searchValue);
+    }
+    else {
+        updateDisplay();
+    }
+}

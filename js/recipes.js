@@ -8,6 +8,7 @@ let recipeIndex = 0;
  */
 document.addEventListener("DOMContentLoaded", () => {
     initialize()
+    parseUrl();
     updatePageButtons();
 
     // Dispatch a 'resize' event to: (1) resize the mock grid, (2) resize the scrollbars, (3) resize the book container
@@ -44,98 +45,29 @@ function updatePageButtons() {
  * Resize the recipe book to fit the size of the recipe
  */
 window.addEventListener("resize", () => {
-    let width = window.innerWidth;
-    let bookContainer = document.getElementById("book-container");
-    if (width > 1000) {
-        updateBookHeight();
-        bookContainer.style.backgroundImage = 'url("images/recipes/bigbook_static.png")';
-    }
-    else {
-        bookContainer.style.backgroundImage = 'none';
-    }
+    return;
 });
-function updateBookHeight() {
-    let recipe = document.querySelectorAll(".recipe")[recipeIndex];
-    recipe.style.height = "fit-content";
-    let recipeHeight = recipe.scrollHeight;
-
-    if (recipeHeight >= 600) {
-        let newHeight = Math.max(recipeHeight / 2 + 75, 470) ;
-        recipe.style.height = `${newHeight}px`;
-    }
-}
-
-/**
- * Change the display to a new recipe, perform the page turn animation
- * @param {*} newIndex the new index being flipped too
- * @param {*} animationPath the path to the gif to display when flipping the page
- */
-function flipBook(newIndex, animationPath) {
-    // Hide page text
-    let recipes = document.querySelectorAll(".recipe");
-    recipes.forEach((recipeElement) => {
-        recipeElement.style.display = "none";
-    });
-
-    // If too narrow, don't do the book animation
-    let width = window.innerWidth;
-    if (width <= 1000) {
-        recipes[newIndex].style.display = "block";
-        recipeIndex = newIndex;
-        updatePageButtons();
-        window.dispatchEvent(new Event('resize')); // dispatch to resize the mock grid
-        return;
-    }
-
-    // Change background to show animation
-    let bookContainer = document.getElementById("book-container");
-    bookContainer.style.backgroundImage = `url("${animationPath}")`;
-
-    // Go back to static image and show page after animation is done
-    setTimeout(() => {
-        recipes[newIndex].style.display = "block";
-        recipeIndex = newIndex;
-        bookContainer.style.backgroundImage = 'url("images/recipes/bigbook_static.png")';
-        updatePageButtons();
-        updateBookHeight();
-        window.dispatchEvent(new Event('resize')); // dispatch to resize the mock grid
-    }, 1250);
-}
-
-/**
- * Change the display to a new recipe by flipping the book page forwards/backwards
- * @param {*} newIndex the new index being flipped too
- */
-function flipForwards(newIndex) {
-    let recipes = document.querySelectorAll(".recipe");
-    if (newIndex >= recipes.length || newIndex <= recipeIndex) {
-        return;
-    }
-
-    flipBook(newIndex, "images/recipes/bigbook_forward.gif");
-}
-function flipBackwards(newIndex) {
-    if (newIndex < 0 || newIndex >= recipeIndex) {
-        return;
-    }
-    
-    flipBook(newIndex, "images/recipes/bigbook_reverse.gif");
-}
 
 /**
  * Listeners for navigation buttons
  */
 document.getElementById("previous-recipe-button").addEventListener("click", function() {
-    document.getElementById("sheet-scroll-container").scrollTo(0, 0);
-    flipBackwards(recipeIndex - 1);
+    goToPage(recipeIndex - 1);
+});
+document.getElementById("previous-recipe-button-2").addEventListener("click", function() {
+    goToPage(recipeIndex - 1);
 });
 document.getElementById("next-recipe-button").addEventListener("click", function() {
-    document.getElementById("sheet-scroll-container").scrollTo(0, 0);
-    flipForwards(recipeIndex + 1);
+    goToPage(recipeIndex + 1);
+});
+document.getElementById("next-recipe-button-2").addEventListener("click", function() {
+    goToPage(recipeIndex + 1);
 });
 document.getElementById("table-contents-button").addEventListener("click", function() {
-    document.getElementById("sheet-scroll-container").scrollTo(0, 0);
-    flipBackwards(0);
+    goToPage(0);
+});
+document.getElementById("table-contents-button-2").addEventListener("click", function() {
+    goToPage(0);
 });
 
 /**
@@ -143,13 +75,28 @@ document.getElementById("table-contents-button").addEventListener("click", funct
  * @param {*} newIndex 
  */
 function goToPage(newIndex) {
-    // Play the book animation
-    if (newIndex > recipeIndex) {
-        flipForwards(newIndex);
+    // Do bound checking
+    let recipes = document.querySelectorAll(".recipe");
+    if (newIndex > recipeIndex && (newIndex >= recipes.length || newIndex <= recipeIndex)) {
+        return;
     }
-    else if (newIndex < recipeIndex) {
-        flipBackwards(newIndex);
+    else if (newIndex < recipeIndex && (newIndex < 0 || newIndex >= recipeIndex)) {
+        return;
     }
+
+    // Jump to new recipe page
+    document.getElementById("sheet-scroll-container").scrollTo(0, 0);
+    recipes.forEach((recipeElement) => {
+        recipeElement.style.display = "none";
+    });
+    recipes[newIndex].style.display = "block";
+    recipeIndex = newIndex;
+    updatePageButtons();
+    window.dispatchEvent(new Event('resize')); // dispatch to resize the mock grid
+
+    // Encode new page into URL
+    let recipeId = recipes[newIndex].id;
+    encodeRecipe(recipeId);
 }
 function goToPageFromId(id) {
     let recipes = document.querySelectorAll(".recipe");
@@ -163,5 +110,33 @@ function goToPageFromId(id) {
 document.querySelectorAll(".recipe-link").forEach((recipeLink, i) => {
     recipeLink.addEventListener("click", function() {
         goToPageFromId(recipeLink.dataset.linkTo);
+        return false;
     });
 });
+
+
+
+/*-- ================================================ --->
+<---                  URL EN/DECODING                 --->
+<--- ================================================ --*/
+/**
+ * Encode the recipe in the URL each time one is clicked
+ */
+function encodeRecipe(recipeId) {
+    let newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + "?recipe=" + recipeId;
+    if (recipeId == "table-of-contents") {
+        newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+    }
+    window.history.pushState({ path: newUrl }, '', newUrl);
+}
+
+/**
+ * Parses the current URL and goes to the appropriate recipe
+ */
+function parseUrl() {
+    let urlParams = new URLSearchParams(window.location.search);
+    let recipeId = urlParams.get("recipe");
+    if (recipeId != null) {
+        goToPageFromId(recipeId)
+    }
+}

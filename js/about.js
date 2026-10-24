@@ -13,6 +13,10 @@ let obsessionCycle = [
     ["circa survive", "juturna", "./images/music/favorites/circasurvive_juturna.jpg"],
     ["kate bollinger", "songs from a thousand frames of mind", "./images/music/2024/katebollinger_songsfromathousandframesofmind.jpg"],
     ["james ivy", "the seams", "./images/music/2026/jamesivy_theseams.jpg"],
+    ["wilco", "yankee hotel foxtrot", "./images/music/favorites/wilco_yankeehotelfoxtrot.jpg"],
+    ["tapir", "the seams", "./images/music/2026/tapir_thepilgrimtheirgodthekingofmydecrepitmountain.jpg"],
+    ["jeff rosenstock", "HELLMODE", "./images/music/2026/jeffrosenstock_hellmode.jpg"],
+    ["john roseboro", "va va voom", "./images/music/2026/johnroseboro_vavavoom.jpg"],
 ];
 
 function getObsession() {
@@ -21,13 +25,9 @@ function getObsession() {
     let monthsSinceUpdate = (now.getFullYear() - lastObsessionUpdate.getFullYear()) * 12 + (now.getMonth() - lastObsessionUpdate.getMonth());
 
     let index = Math.max(Math.min(monthsSinceUpdate, obsessionCycle.length - 1), 0);
-    console.log(`index = ${index}`);
     let artist = obsessionCycle[index][0];
-    console.log(`artist = ${artist}`);
     let album = obsessionCycle[index][1];
-    console.log(`album = ${album}`);
     let image = obsessionCycle[index][2];
-    console.log(`image = ${image}`);
 
     let htmlString = ` \
         <u>${artist}</u> - <i>${album}</i> \
@@ -35,7 +35,6 @@ function getObsession() {
         <img style="width: 100px; height: 100px;" src="${image}"> \
     `;
 
-    console.log(htmlString);
     document.getElementById("obsession").innerHTML = htmlString;
 }
 

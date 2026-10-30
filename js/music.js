@@ -384,8 +384,12 @@ function parseUrl() {
     let searchValue = urlParams.get("search");
 
     if (year && list) {
-        currentYear = year;
-        currentList = list.charAt(0).toUpperCase() + list.slice(1);
+        if (OLDEST_YEAR <= year && year <= NEWEST_YEAR) {
+            currentYear = year;
+        }
+        if (list == "albums" || list == "songs") {
+            currentList = list.charAt(0).toUpperCase() + list.slice(1);
+        }
         updateDisplay();
     }
     else if (searchValue) {

@@ -32,6 +32,11 @@
 .recipe-title {
     font-size: 18pt;
 }
+.recipe-description {
+    /* color: #606060; */
+    font-style: italic;
+    margin-bottom: 18px;
+}
 
 .list-title {
     margin-top: 6px;

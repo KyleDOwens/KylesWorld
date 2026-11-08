@@ -14,6 +14,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // Dispatch a 'resize' event to: (1) resize the mock grid, (2) resize the scrollbars, (3) resize the book container
     window.dispatchEvent(new Event('resize'));
 });
+window.addEventListener("popstate", (e) => {
+    window.location.reload();
+});
 
 /**
  * Initialize the page by hiding all recipes

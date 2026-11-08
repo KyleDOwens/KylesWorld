@@ -41,6 +41,9 @@ document.addEventListener("DOMContentLoaded", () => {
         grayOutListButtons();
     }, 10); // Add a small delay so this starts initializing after the base
 });
+window.addEventListener("popstate", (e) => {
+    window.location.reload();
+});
 
 /**
  * Moves the year selector to contain the current year

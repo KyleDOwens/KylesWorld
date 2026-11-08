@@ -68,12 +68,12 @@ button:disabled {
 <--- ================================================ --*/
 /*#region MAP_PANEL */
 #map-window {
-    height: 83%;
+    height: 75%;
 }
 
 #map {
     margin: 10px;
-    height: calc(75% + 1px);
+    height: calc(84% + 1px);
     border: inset;
 
     border-top: 3px solid #808080;
@@ -290,38 +290,6 @@ button:disabled {
 
 
 /*-- ================================================ --->
-<---                  SHARE SELECTIONS                --->
-<--- ================================================ --*/
-/*#region SHARE_SELECTIONS */
-#share-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    margin: 10px;
-}
-#share-button {
-    padding: 3px;
-    border: outset;
-    background-color: #B9B6BB;
-}
-#share-button:active {
-    border: inset;
-}
-
-#share-subheader {
-    margin-top: 5px;
-    color: gray;
-    font-size: 10pt;
-    vertical-align: top;
-    min-height: 20px;
-}
-/*#endregion SHARE_SELECTIONS */
-
-
-
-/*-- ================================================ --->
 <---                  CONTENT WINDOWS                 --->
 <--- ================================================ --*/
 /*#region CONTENT_WINDOWS */
@@ -355,9 +323,6 @@ button:disabled {
         display: flex;
         flex-wrap: wrap;
         row-gap: 4px;
-    }
-    #share-container {
-        margin-top: 4px;
     }
     .break {
         width: 100%;

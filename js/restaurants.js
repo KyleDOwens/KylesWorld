@@ -91,6 +91,9 @@ document.addEventListener("DOMContentLoaded", () => {
     map.invalidateSize();
     map.setView([29.46630060995385, -98.50546763124163], 11);
 });
+window.addEventListener("popstate", (e) => {
+    window.location.reload();
+});
 
 /**
  * Normalizes the passed in restaurant name by removing all non-alphanumeric characters
@@ -325,6 +328,9 @@ function applyFilters(initialCall = false) {
     if (currentSortIndex == tableColNameToIndex("Show")) {
         sortTable(currentSortIndex, currentSortFunc);
     }
+
+    // Encode new filters into URL
+    encodeUrl();
 }
 //#endregion APPLYING_FILTERS
 
@@ -366,6 +372,9 @@ window.manuallySelectRestaurant = function(checkbox) {
     }
 
     updateMarkerShown(checkbox);
+
+    // Encode new selection into URL
+    encodeUrl();
 }
 
 /**
@@ -521,10 +530,7 @@ function encodeRandom() {
     return bitString;
 }
 
-/**
- * Listener to handle when the button to create the sharable URL is clicked - will update the URL and copy sharable URL to clipboard
- */
-document.getElementById("share-button").addEventListener("click", async function() {
+function encodeUrl() {
     let newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
 
     // Get bit strings representing the state
@@ -551,15 +557,7 @@ document.getElementById("share-button").addEventListener("click", async function
     
     // Set the encoding as the new URL and copy to clipboard
     window.history.pushState({ path: newUrl }, '', newUrl);
-    await navigator.clipboard.writeText(newUrl);
-    // alert("Sharable URL copied to clipboard!");
-    let subheader = document.getElementById("share-subheader");
-    subheader.innerText = "link copied to clipboard!";
-    setTimeout(() => {
-        subheader.innerHTML = "&nbsp;";
-    }, 15000);
-    
-});
+}
 
 /**
  * Convert a base62 encoded string into a bit string

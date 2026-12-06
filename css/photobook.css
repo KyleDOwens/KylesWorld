@@ -54,18 +54,23 @@
     text-align: center;
 }
 
-@media (max-width: 645px) {
-    #photobook-wrapper {
+@media (max-width: 680px) {
+    .trip-wrapper {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    .trip-wrapper .photo-window {
         max-width: 300px;
         margin: 0 auto;
     }
 }
 @media (max-width: 375px) {
-    .photo-window {
+    /* .photo-window {
         margin-left: -16px;
         margin-top: 0px;
-    }
-    .photo-window img{
+    } */
+    .caption,
+    .photo-window img {
         max-width: 250px;
     }
 }

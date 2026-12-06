@@ -1,11 +1,50 @@
-let marginsRandomized = false;
-let firstLoad = true;
+let allowReorganization = false;
+let originalOrganization = {};
+let previousNumColumns = -1;
+let previousTripId = null;
+let currentTrip = null;
+
+/*
+ * TODOs:
+ *  - Add URL parsing
+ *  - Add feedback showing select trip? (bold the link and disable it?)
+ *  - Add back cities? Or make conditional when trip is clicked?
+*/
 
 window.addEventListener("load", () => {
     randomizeMargins();
-    marginsRandomized = true;
-    reorganizeMasonry();
+    saveOriginalOrganizaton();
+    let defaultTrip = document.querySelectorAll(".trip-wrapper")[0].dataset.tripId;
+    setActiveTrip(defaultTrip);
+    allowReorganization = true;
+    reorganizeMasonry(currentTrip);
 });
+
+window.addEventListener("resize", () => {
+    reorganizeMasonry(currentTrip);
+});
+
+document.querySelectorAll(".trip-link").forEach((wrapper) => {
+    wrapper.addEventListener("click", function() {
+        let tripId = wrapper.dataset.tripId;
+        setActiveTrip(tripId);
+        reorganizeMasonry(tripId);
+        window.dispatchEvent(new Event("resize"));
+    });
+});
+
+/**
+ * Save the original photo organization (which is in chronological order) into originalOrganization
+ */
+function saveOriginalOrganizaton() {
+    // save the original organization for each trip
+    // account for guide window
+    let guide = document.querySelector(".photo-window");
+    document.querySelectorAll(".trip-wrapper").forEach((wrapper) => {
+        let tripId = wrapper.dataset.tripId;
+        originalOrganization[tripId] = [guide, ...wrapper.querySelectorAll(".photo-window")];
+    });
+}
 
 /**
  * Apply a randomized margin to each photo window to make them not perfectly aligned
@@ -26,6 +65,32 @@ function randomizeMargins() {
 }
 
 /**
+ * Show photos associated with the passed in tripId and hide all other trips
+ * @param {*} tripId the tripId to set as active
+ */
+function setActiveTrip(tripId) {
+    document.querySelectorAll(".trip-wrapper").forEach((wrapper) => {
+        wrapper.classList.add("hidden");
+        if (wrapper.dataset.tripId == tripId) {
+            wrapper.classList.remove("hidden");
+        }
+    });
+    currentTrip = tripId;
+
+    window.dispatchEvent(new Event("resize"));
+}
+
+/**
+ * Get the total height used by a given photo entry (including height and margin)
+ * @param {*} photo HTMl element for photo to get height for
+ * @returns total height in pixels
+ */
+function getPhotoFootprint(photo) {
+    let style = getComputedStyle(photo);
+    return photo.getBoundingClientRect().height + parseFloat(style.marginTop) + parseFloat(style.marginBottom);
+}
+
+/**
  * Reorganizes the photo grid to fill by rows, rather than by columns
  * Context: I want the photobook to be a masonry style grid (AKA a grid of elements, where the rows do not align e.g., pinterest)
  * This is easily achieved with pure CSS, except the CSS solution will fill the grid column first
@@ -33,13 +98,9 @@ function randomizeMargins() {
  * (there is a masonry layout in development, but it is not supported by all browsers, so I am not using it)
  * So, I use JavaScript to reorganize the layout when the page is loaded and when the column count changes to fit my desires
  */
-let originalOrganization = null;
-let previousNumColumns = -1;
-window.addEventListener("resize", () => {
-    reorganizeMasonry();
-});
-function reorganizeMasonry() {
-    if (!marginsRandomized) {
+function reorganizeMasonry(tripId) {
+    // prevent reorganizing due to resize before randomizing margins
+    if (!allowReorganization || tripId == null) {
         return;
     }
 
@@ -50,11 +111,12 @@ function reorganizeMasonry() {
     let columnGap = parseFloat(window.getComputedStyle(photobook).columnGap);
     let numColumns = Math.floor(wrapperWidth / (columnWidth + columnGap));
 
-    // skip reordering if the number of columns has not changed
-    if (previousNumColumns == numColumns || numColumns == 0) {
+    // skip reordering if the number of columns has not changed AND tripId has not changed
+    if ((previousNumColumns == numColumns || numColumns == 0) && (previousTripId == tripId)) {
         return;
     }
     previousNumColumns = numColumns;
+    previousTripId = tripId;
 
     // create a "desired column" list for each column
     let colHeights = [];
@@ -64,42 +126,30 @@ function reorganizeMasonry() {
         colStacks.push([]);
     }
 
-    // store the original organization since it will need to be referenced when changing column count
-    if (originalOrganization == null) {
-        originalOrganization = [...document.querySelectorAll(".photo-window")];
-    }
-
     // put each photo into the shortest column
-    originalOrganization.forEach((photo, i) => {
+    originalOrganization[tripId].forEach((photo) => {
         let shortest = colHeights.indexOf(Math.min(...colHeights));
         colStacks[shortest].push(photo);
         colHeights[shortest] += getPhotoFootprint(photo);
     });
 
-    // replace the HTML content with the new columns
+    // generate HTML for new column layout
     let newPhotobookHtml = document.createDocumentFragment();
     for (let i = 0; i < numColumns; i++) {
         colStacks[i].forEach((photo) => {
             newPhotobookHtml.appendChild(photo);
         });
     }
-    photobook.innerHTML = "";
-    photobook.appendChild(newPhotobookHtml);
 
-    if (firstLoad) {
-        // dispatch resize event to update sheet background to new size
-        window.dispatchEvent(new Event('resize'));
-        firstLoad = false;
-    }
-}
+    // replace old HTML
+    document.querySelectorAll(".trip-wrapper").forEach((wrapper) => {
+        if (wrapper.dataset.tripId == tripId) {
+            wrapper.replaceChildren(newPhotobookHtml);
+        }
+    });
 
-function getPhotoFootprint(photo) {
-    let style = getComputedStyle(photo);
-    
-    console.log("=================================");
-    console.log( style.margin);
-    console.log( parseFloat(style.marginTop));
-    console.log( parseFloat(style.marginBottom));
-
-    return photo.getBoundingClientRect().height + parseFloat(style.marginTop) + parseFloat(style.marginBottom);
+    // dispatch resize event to update sheet background to new size
+    setTimeout(() => {
+        window.dispatchEvent(new Event("resize"));
+    }, 300);
 }

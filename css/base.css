@@ -1145,11 +1145,6 @@ nav#sheet-tabs {
 <---           MEDIA QUERIES / RESPONSIVENES          --->
 <--- ================================================ --*/
 /*#region MEDIA */
-@media (min-height: 1200px) {
-    #mock-grid {
-        background-image: linear-gradient(#d4d4d4 2px, transparent 2px), linear-gradient(90deg, #d4d4d4 2px, transparent 2px);
-    }
-}
 @media (min-width: 2000px) {
     #mock-grid {
         background-image: linear-gradient(#d4d4d4 2px, transparent 2px), linear-gradient(90deg, #d4d4d4 2px, transparent 2px);
@@ -1218,12 +1213,12 @@ nav#sheet-tabs {
     #mock-grid {
         top: calc(var(--col-header-height) - 20px);
         left: calc(var(--row-header-width) - 32px);
+        width: calc(100% + 10px);
+        background-image: linear-gradient(#d4d4d4 1px, transparent 1px), linear-gradient(90deg, #d4d4d4 1px, transparent 1px);
+        background-position: center -1px;
     }
     #mock-hheader {
         left: 14px;
-    }
-    #mock-grid {
-        width: calc(100% + 10px);
     }
 }
 @media (max-width: 500px) {

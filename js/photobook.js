@@ -3,82 +3,28 @@ let allowSectionSwitching = false;
 let originalOrganization = {};
 let previousNumColumns = -1;
 let previousTripId = null;
-let currentTrip = null;
+let currentTrip = document.querySelectorAll(".trip-wrapper")[0].dataset.tripId;
 
-/*
- * TODOs:
- *  - Add URL parsing
- *  - Add back cities? Or make conditional when trip is clicked?
-*/
 
+/*-- ================================================ --->
+<---                  INITIALIZATION                  --->
+<--- ================================================ --*/
 window.addEventListener("load", () => {
+    parseUrl();
     randomizeMargins();
     saveOriginalOrganizaton();
-    let defaultTrip = document.querySelectorAll(".trip-wrapper")[0].dataset.tripId;
-    setActiveTrip(defaultTrip);
-    reorganizeMasonry(defaultTrip);
-});
+    setActiveTrip(currentTrip);
 
-/**
- * Reorganize the images once all the photos for the default trip are loaded.
- * Only allow switching sections after the default pages has loaded to prevent async funkiness.
- */
-onFullWrapperLoad(document.querySelector(".trip-wrapper")).then(() => {
-    reorganizeMasonry(currentTrip);
-    allowSectionSwitching = true;
-    document.querySelector(".trip-link").classList.add("is-selected");
+    // reorganize photos only when they are gully loaded.
+    onFullWrapperLoad(getTripWrapperFromId(currentTrip)).then(() => {
+        reorganizeMasonry(currentTrip);
+        allowSectionSwitching = true;
+    });
 });
 
 window.addEventListener("resize", () => {
     reorganizeMasonry(currentTrip);
 });
-
-document.querySelectorAll(".trip-link").forEach((tripLink) => {
-    tripLink.addEventListener("click", async function() {
-        // don't switch if the current trip hasn't finished loading
-        if (!allowSectionSwitching) {
-            return;
-        }
-
-        // wait for all the images in the trip to load
-        let tripId = tripLink.dataset.tripId;
-        allowSectionSwitching = false;
-        await onFullWrapperLoad(getTripWrapperFromId(tripId));
-        allowSectionSwitching = true;
-
-        // unselect all trips and select new trip
-        document.querySelectorAll(".trip-link").forEach((t) => {
-            t.classList.remove("is-selected");
-        });
-        tripLink.classList.add("is-selected");
-
-        // switch the trip
-        setActiveTrip(tripId);
-        reorganizeMasonry(tripId);
-        window.dispatchEvent(new Event("resize"));
-    });
-});
-
-function getTripWrapperFromId(tripId) {
-    let wrappers = document.querySelectorAll(".trip-wrapper");
-    for (let wrapper of wrappers) {
-        if (wrapper.dataset.tripId == tripId) {
-            return wrapper;
-        }
-    }
-}
-
-/**
- * Save the original photo organization (which is in chronological order) into originalOrganization
- */
-function saveOriginalOrganizaton() {
-    // save the original organization for each trip
-    // account for guide window
-    document.querySelectorAll(".trip-wrapper").forEach((wrapper) => {
-        let tripId = wrapper.dataset.tripId;
-        originalOrganization[tripId] = [...wrapper.querySelectorAll(".photo-window")];
-    });
-}
 
 /**
  * Apply a randomized margin to each photo window to make them not perfectly aligned
@@ -100,12 +46,30 @@ function randomizeMargins() {
     marginsRandomized = true;
 }
 
+
+/*-- ================================================ --->
+<---                  CHANGING TRIP                   --->
+<--- ================================================ --*/
+/**
+ * Get the trip photo wrapper given the tripId
+ * @param {*} tripId the tripId to get the wrapper for
+ * @returns HTML element for trip photo wrapper
+ */
+function getTripWrapperFromId(tripId) {
+    let wrappers = document.querySelectorAll(".trip-wrapper");
+    for (let wrapper of wrappers) {
+        if (wrapper.dataset.tripId == tripId) {
+            return wrapper;
+        }
+    }
+}
+
 /**
  * Show photos associated with the passed in tripId and hide all other trips
  * @param {*} tripId the tripId to set as active
  */
 function setActiveTrip(tripId) {
-    // Unhide/hide photos
+    // unhide/hide photos
     document.querySelectorAll(".trip-wrapper").forEach((wrapper) => {
         wrapper.classList.add("hidden");
         if (wrapper.dataset.tripId == tripId) {
@@ -113,15 +77,64 @@ function setActiveTrip(tripId) {
         }
     });
 
-    // Unhide/hide cities
-    document.querySelectorAll(".trip-cities").forEach((wrapper) => {
-        wrapper.classList.add("hidden");
-        if (wrapper.dataset.tripId == tripId) {
-            wrapper.classList.remove("hidden");
+    // unhide/hide cities
+    document.querySelectorAll(".trip-cities").forEach((cities) => {
+        cities.classList.add("hidden");
+        if (cities.dataset.tripId == tripId) {
+            cities.classList.remove("hidden");
         }
     });
 
+    // select link
+    document.querySelectorAll(".trip-link").forEach((link) => {
+        link.classList.remove("is-selected");
+        if (link.dataset.tripId == tripId) {
+            link.classList.add("is-selected");
+        }
+    });
+
+    // update global and url
     currentTrip = tripId;
+    encodeUrl();
+}
+
+/**
+ * Add listeners for each trip link to wait for photos to load and then switch trip view
+ */
+document.querySelectorAll(".trip-link").forEach((tripLink) => {
+    tripLink.addEventListener("click", async function() {
+        // don't switch if the current trip hasn't finished loading
+        if (!allowSectionSwitching) {
+            return;
+        }
+
+        // wait for all the images in the trip to load
+        let tripId = tripLink.dataset.tripId;
+        allowSectionSwitching = false;
+        await onFullWrapperLoad(getTripWrapperFromId(tripId));
+        allowSectionSwitching = true;
+
+        // switch the trip
+        setActiveTrip(tripId);
+        reorganizeMasonry(tripId);
+        window.dispatchEvent(new Event("resize"));
+    });
+});
+
+
+/*-- ================================================ --->
+<---                PHOTO ORGANIZATION                --->
+<--- ================================================ --*/
+/**
+ * Save the original photo organization (which is in chronological order) into originalOrganization
+ */
+function saveOriginalOrganizaton() {
+    // save the original organization for each trip
+    // account for guide window
+    document.querySelectorAll(".trip-wrapper").forEach((wrapper) => {
+        let tripId = wrapper.dataset.tripId;
+        originalOrganization[tripId] = [...wrapper.querySelectorAll(".photo-window")];
+    });
 }
 
 /**
@@ -197,6 +210,10 @@ function reorganizeMasonry(tripId) {
     window.dispatchEvent(new Event("resize"));
 }
 
+
+/*-- ================================================ --->
+<---              IMAGE LOADING DETECTION             --->
+<--- ================================================ --*/
 /**
  * Returns a promise whenever the image is finished load (or errors loading)
  * @param {*} img the image to wait to load
@@ -220,4 +237,28 @@ function onImageLoad(img) {
 function onFullWrapperLoad(sectionWrapper) {
     let imgs = [...sectionWrapper.querySelectorAll("img")];
     return Promise.all(imgs.map(onImageLoad));
+}
+
+
+/*-- ================================================ --->
+<---                  URL EN/DECODING                 --->
+<--- ================================================ --*/
+/**
+ * Encode the trip into the URL
+ */
+function encodeUrl() {
+    let newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + "?trip=" + currentTrip;
+    window.history.pushState({ path: newUrl }, '', newUrl);
+}
+
+/**
+ * Parses the current URL and goes to the appropriate recipe
+ */
+function parseUrl() {
+    let urlParams = new URLSearchParams(window.location.search);
+    let tripId = urlParams.get("trip");
+
+    if (tripId) {
+        currentTrip = tripId;
+    }
 }

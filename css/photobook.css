@@ -9,7 +9,27 @@
 
 #photobook-map {
     padding: 10px;
-    max-width: 280px; 
+    max-width: 280px;
+}
+
+.trip-link {
+    display: inline;
+    text-decoration: underline;
+    cursor: pointer;
+    color: #0000EE;
+}
+.trip-link:hover {
+    color: #FF5733;
+}
+.trip-link.is-visited {
+    /* font-style: italic; */
+    /* color: #551A8B */
+}
+.trip-link.is-selected {
+    font-weight: bold;
+}
+.trip-link:active {
+    color: -#FF0000 !important;
 }
 
 .photo-window {
@@ -55,20 +75,30 @@
 }
 
 @media (max-width: 680px) {
+    .photo-window:not(.trip-wrapper > .photo-window) { /* only applies to the guide */
+        display: block;
+        max-width: fit-content;
+        margin: 0 auto !important;
+    }
     .trip-wrapper {
         max-width: 300px;
         margin: 0 auto;
     }
-    .trip-wrapper .photo-window {
+    .photo-window img { /* center img in photo window */
+        display: block;
+        margin: 0 auto;
+        padding: 0 auto;
+    }
+    .trip-wrapper .photo-window { 
         max-width: 300px;
         margin: 0 auto;
     }
 }
 @media (max-width: 375px) {
-    /* .photo-window {
-        margin-left: -16px;
-        margin-top: 0px;
-    } */
+    .photo-window {
+        display: block;
+        margin: 12px auto !important;
+    }
     .caption,
     .photo-window img {
         max-width: 250px;

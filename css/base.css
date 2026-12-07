@@ -70,6 +70,9 @@ main {
 a:link, a:visited, a:hover, a:active {
     color: #0000EE;
 }
+a:hover {
+    color: #FF5733;
+}
 
 .hidden {
     display: none !important;

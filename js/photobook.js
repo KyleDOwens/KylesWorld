@@ -1,4 +1,5 @@
-let allowReorganization = false;
+let marginsRandomized = false;
+let allowSectionSwitching = false;
 let originalOrganization = {};
 let previousNumColumns = -1;
 let previousTripId = null;
@@ -7,7 +8,6 @@ let currentTrip = null;
 /*
  * TODOs:
  *  - Add URL parsing
- *  - Add feedback showing select trip? (bold the link and disable it?)
  *  - Add back cities? Or make conditional when trip is clicked?
 */
 
@@ -16,22 +16,57 @@ window.addEventListener("load", () => {
     saveOriginalOrganizaton();
     let defaultTrip = document.querySelectorAll(".trip-wrapper")[0].dataset.tripId;
     setActiveTrip(defaultTrip);
-    allowReorganization = true;
+    reorganizeMasonry(defaultTrip);
+});
+
+/**
+ * Reorganize the images once all the photos for the default trip are loaded.
+ * Only allow switching sections after the default pages has loaded to prevent async funkiness.
+ */
+onFullWrapperLoad(document.querySelector(".trip-wrapper")).then(() => {
     reorganizeMasonry(currentTrip);
+    allowSectionSwitching = true;
+    document.querySelector(".trip-link").classList.add("is-selected");
 });
 
 window.addEventListener("resize", () => {
     reorganizeMasonry(currentTrip);
 });
 
-document.querySelectorAll(".trip-link").forEach((wrapper) => {
-    wrapper.addEventListener("click", function() {
-        let tripId = wrapper.dataset.tripId;
+document.querySelectorAll(".trip-link").forEach((tripLink) => {
+    tripLink.addEventListener("click", async function() {
+        // don't switch if the current trip hasn't finished loading
+        if (!allowSectionSwitching) {
+            return;
+        }
+
+        // wait for all the images in the trip to load
+        let tripId = tripLink.dataset.tripId;
+        allowSectionSwitching = false;
+        await onFullWrapperLoad(getTripWrapperFromId(tripId));
+        allowSectionSwitching = true;
+
+        // unselect all trips and select new trip
+        document.querySelectorAll(".trip-link").forEach((t) => {
+            t.classList.remove("is-selected");
+        });
+        tripLink.classList.add("is-selected");
+
+        // switch the trip
         setActiveTrip(tripId);
         reorganizeMasonry(tripId);
         window.dispatchEvent(new Event("resize"));
     });
 });
+
+function getTripWrapperFromId(tripId) {
+    let wrappers = document.querySelectorAll(".trip-wrapper");
+    for (let wrapper of wrappers) {
+        if (wrapper.dataset.tripId == tripId) {
+            return wrapper;
+        }
+    }
+}
 
 /**
  * Save the original photo organization (which is in chronological order) into originalOrganization
@@ -39,10 +74,9 @@ document.querySelectorAll(".trip-link").forEach((wrapper) => {
 function saveOriginalOrganizaton() {
     // save the original organization for each trip
     // account for guide window
-    let guide = document.querySelector(".photo-window");
     document.querySelectorAll(".trip-wrapper").forEach((wrapper) => {
         let tripId = wrapper.dataset.tripId;
-        originalOrganization[tripId] = [guide, ...wrapper.querySelectorAll(".photo-window")];
+        originalOrganization[tripId] = [...wrapper.querySelectorAll(".photo-window")];
     });
 }
 
@@ -62,6 +96,8 @@ function randomizeMargins() {
 
         photo.style.margin = `${vmargin}px ${hmargin}px`;
     });
+
+    marginsRandomized = true;
 }
 
 /**
@@ -69,15 +105,23 @@ function randomizeMargins() {
  * @param {*} tripId the tripId to set as active
  */
 function setActiveTrip(tripId) {
+    // Unhide/hide photos
     document.querySelectorAll(".trip-wrapper").forEach((wrapper) => {
         wrapper.classList.add("hidden");
         if (wrapper.dataset.tripId == tripId) {
             wrapper.classList.remove("hidden");
         }
     });
-    currentTrip = tripId;
 
-    window.dispatchEvent(new Event("resize"));
+    // Unhide/hide cities
+    document.querySelectorAll(".trip-cities").forEach((wrapper) => {
+        wrapper.classList.add("hidden");
+        if (wrapper.dataset.tripId == tripId) {
+            wrapper.classList.remove("hidden");
+        }
+    });
+
+    currentTrip = tripId;
 }
 
 /**
@@ -100,7 +144,7 @@ function getPhotoFootprint(photo) {
  */
 function reorganizeMasonry(tripId) {
     // prevent reorganizing due to resize before randomizing margins
-    if (!allowReorganization || tripId == null) {
+    if (!marginsRandomized || tripId == null) {
         return;
     }
 
@@ -126,6 +170,10 @@ function reorganizeMasonry(tripId) {
         colStacks.push([]);
     }
 
+    // account for guide
+    let guide = document.querySelector(".photo-window");
+    colHeights[0] += getPhotoFootprint(guide);
+
     // put each photo into the shortest column
     originalOrganization[tripId].forEach((photo) => {
         let shortest = colHeights.indexOf(Math.min(...colHeights));
@@ -142,14 +190,34 @@ function reorganizeMasonry(tripId) {
     }
 
     // replace old HTML
-    document.querySelectorAll(".trip-wrapper").forEach((wrapper) => {
-        if (wrapper.dataset.tripId == tripId) {
-            wrapper.replaceChildren(newPhotobookHtml);
-        }
-    });
+    let tripWrapper = getTripWrapperFromId(tripId);
+    tripWrapper.replaceChildren(newPhotobookHtml);
 
-    // dispatch resize event to update sheet background to new size
-    setTimeout(() => {
-        window.dispatchEvent(new Event("resize"));
-    }, 300);
+    // update grid background (will re-call this function, but it will exit early without reorganizing)
+    window.dispatchEvent(new Event("resize"));
+}
+
+/**
+ * Returns a promise whenever the image is finished load (or errors loading)
+ * @param {*} img the image to wait to load
+ * @returns promise resolve
+ */
+function onImageLoad(img) {
+    return new Promise(resolve => {
+        if (img.complete) {
+            return resolve();
+        }
+        img.addEventListener("load", resolve, {once: true});
+        img.addEventListener("error", resolve, {once: true});
+    });
+}
+
+/**
+ * Wait for all images in a given trip section to load
+ * @param {*} sectionWrapper the trip wrapper to wait on all images loading
+ * @returns resolved promise
+ */
+function onFullWrapperLoad(sectionWrapper) {
+    let imgs = [...sectionWrapper.querySelectorAll("img")];
+    return Promise.all(imgs.map(onImageLoad));
 }

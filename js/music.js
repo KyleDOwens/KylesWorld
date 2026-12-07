@@ -39,6 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
         updateYearIncDecButtons();
         setActiveListButton();
         grayOutListButtons();
+        window.dispatchEvent(new Event("resize"));
     }, 10); // Add a small delay so this starts initializing after the base
 });
 window.addEventListener("popstate", (e) => {

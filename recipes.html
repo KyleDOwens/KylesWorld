@@ -202,12 +202,18 @@
                     <!-- ================================================ --->
                     <div id="sheet-overlay">
                         <!-- This is where the page-specific content is inserted -->
-                        <div class="embedded-window" id="recipe-book-window">
+                        <div class="embedded-window" id="recipe-window">
     <div class="embedded-title">
         Recipe Book
     </div>
 
-    <div id="book-container">
+    <!-- <div id="top-buttons" class="button-container">
+        <button class="previous-recipe-button">◀</button>
+        <button class="table-contents-button">table of contents</button>
+        <button class="next-recipe-button">▶</button>
+    </div> -->
+
+    <div id="recipe-container">
 
         <!-- TABLE OF CONTENTS -->
         <div class="recipe" id="table-of-contents">
@@ -219,7 +225,7 @@
                 <li>page 2 - <a class="recipe-link" href="javascript:void(0);" data-link-to="coconut-cream-pie">coconut cream pie</a>*</li>
                 <li>page 3 - <a class="recipe-link" href="javascript:void(0);" data-link-to="sugar-cookies">sugar cookies</a></li>
                 <li>page 4 - <a class="recipe-link" href="javascript:void(0);" data-link-to="carrot-cake">carrot cake</a>*</li>
-                <li>page 5 - <a class="recipe-link" href="javascript:void(0);" data-link-to="brown-butter-chocolate-chip-cookies">brown butter chocolate chip cookies*</a></li>
+                <li>page 5 - <a class="recipe-link" href="javascript:void(0);" data-link-to="brown-butter-chocolate-chip-cookies">brown butter chocolate chip cookies</a>*</li>
                 <li>page 6 - <a class="recipe-link" href="javascript:void(0);" data-link-to="apple-pie">apple pie</a>*</li>
                 <li>page 7 - <a class="recipe-link" href="javascript:void(0);" data-link-to="pavlova">pavlova</a>*</li>
                 <li>page 8 - <a class="recipe-link" href="javascript:void(0);" data-link-to="wassail">wassail</a></li>
@@ -302,11 +308,7 @@
                 <li><a target="_blank" href="https://www.allrecipes.com/recipe/12481/old-fashioned-coconut-cream-pie/">original recipe</a></li>
             </ul>
             <div class="recipe-img-wrapper">
-                <img class="tl-tape" src="images/recipes/tape.png">
-                <img class="tr-tape" src="images/recipes/tape.png">
                 <img class="recipe-img" src="images/recipes/coconut_cream_pie.JPEG" alt="Coconut Cream Pie">
-                <img class="bl-tape" src="images/recipes/tape.png">
-                <img class="br-tape" src="images/recipes/tape.png">
             </div>
         </div>
 
@@ -473,10 +475,10 @@
         <!-- RECIPE - Brown Butter Chocolate Chip Cookies -->
         <div class="recipe" id="brown-butter-chocolate-chip-cookies">
             <div class="recipe-title">Brown Butter Chocolate Chip Cookies</div>
-            <div class="recipe-description">My personal favorite chocolate chip cookies with brown butter</div>
+            <div class="recipe-description">My personal favorite chocolate chip cookies</div>
             <div class="list-title">Ingredients:</div>
             <ul class="ingredient-list">
-                <li>250g butter</li>
+                <li>250g butter (little under 2.25 sticks)</li>
                 <li>140g brown sugar</li>
                 <li>90g white sugar</li>
                 <li>1 large egg</li>
@@ -500,21 +502,25 @@
                         constantly stir with a spoon, occasionally scraping the bottom to scrape up any bits at the bottom of the pan.
                         continue stirring until
                         (1) the butter turns a golden brown color,
-                        (2) there are brown specs suspended in the butter, and
+                        (2) when you scoop up some butter you see brown specs floating in it, and
                         (3) it smells nutty.
                         immediately remove from heat</li></ul>
                 </li>
-                <li>let the brown butter cool to room temp if making in advance, or put the saucepan in a bowl of ice water and stir constantly until it starts the thicken to room temp</li>
-                <li>into a mixing bowl, add 210g of brown butter, 140g brown sugar, and 90g white sugar. use a hand/stand mixer to cream until combined (2-3 min)
+                <li>put the saucepan in a bowl of ice water and stir constantly until it starts the thicken to room temp
+                    <ul><li class="note">if you are making this in advance, you can just cool the pan slightly with a cold water bath and then let the butter sit until it comes to room temp</li></ul>
+                </li>
+                <li>into a mixing bowl, add 210g of room temp brown butter, 140g brown sugar, and 90g white sugar. use a hand/stand mixer to cream until combined (2-3 min)
                     <ul><li class="note">if your brown butter is less than 210g, just replace the missing amount with regular butter</li></ul>
                 </li>
                 <li>add in the 1 large egg, 1 large egg yolk, and 2 tsp vanilla. beat until combined</li>
-                <li>into a separate bowl, add in the 300g flour, 1 tbsp corn starch, 3/4 tsp baking soda, 1 tsp baking powder, and 1 tsp sea salt</li>
+                <li>into a separate bowl, mix the 300g flour, 1 tbsp corn starch, 3/4 tsp baking soda, 1 tsp baking powder, and 1 tsp sea salt</li>
                 <li>fold the dry ingredients into the wet with a spatula until combined. then fold in the 300g chocolate chips</li>
                 <li>form into 80g balls that are slightly taller than they are wide, and set onto a baking sheet with parchment paper</li>
-                <li>cover the dough balls and chill in fridge overnight (you can do 1 hour at the minimum)</li>
-                <li>preheat oven to 375F. bake straight from the fridge for 12-14 minutes until the edges are golden brown</li>
-                <li>remove from oven, leave them to cool on the baking tray until they reach room temp (~30 mins)</li>
+                <li>cover the dough balls and chill in fridge overnight (you can do 1 hour at the minimum)
+                    <ul><li class="note">the longer they sit in the fridge, the more change the flavor has to spread. i let them sit for 2-3 days</li></ul>
+                </li>
+                <li>preheat oven to 375F. bake straight from the fridge for 12-14 minutes until the surface is golden brown</li>
+                <li>remove from oven, leave them on the baking tray for 15-30 minutes for them to finish baking</li>
             </ol>
             <div class="list-title">Notes:</div>
             <ul class="ingredient-list">
@@ -568,11 +574,7 @@
                 <li>remove the pie and let cool to desired serving temperature</li>
             </ol>
             <div class="recipe-img-wrapper">
-                <img class="tl-tape" src="images/recipes/tape.png">
-                <img class="tr-tape" src="images/recipes/tape.png">
                 <img class="recipe-img" src="images/recipes/apple_pie.JPEG" alt="Apple Pie">
-                <img class="bl-tape" src="images/recipes/tape.png">
-                <img class="br-tape" src="images/recipes/tape.png">
             </div>
         </div>
 
@@ -608,7 +610,7 @@
                 <li>turn the mixer down to medium and begin to add the caster sugar <u>one spoonful at a time</u>, until all 220g has been added
                     <ul><li class="note">adding it all at once will collapse your egg whites which will ruin the entire mixture, so don't rush this!</li></ul>
                 </li>
-                <li>turn the mixer back up to high and continue mixing until stiff peaks form <u>and</u> the sugar is completely dissolved. the meringue should be thick and glossy
+                <li>turn the mixer back up to high and continue mixing until stiff peaks form <u>and</u> the sugar is mostly dissolved. the meringue should be thick and glossy
                     <ul><li class="note">test the sugar is dissolved by rubbing a bit of the mixture between your fingers</li></ul>
                 </li>
                 <li>add 1/2 tsp vanilla extract and sift in 1 tsp cream of tartar, then quickly mix on medium until they are evenly combined</li>
@@ -639,11 +641,7 @@
                 <li><a target="_blank" href="https://www.youtube.com/watch?v=FTLSOvM046E">original recipe</a></li>
             </ul>
             <div class="recipe-img-wrapper">
-                <img class="tl-tape" src="images/recipes/tape.png">
-                <img class="tr-tape" src="images/recipes/tape.png">
                 <img class="recipe-img" src="images/recipes/pavlova.JPEG" alt="Pavlova">
-                <img class="bl-tape" src="images/recipes/tape.png">
-                <img class="br-tape" src="images/recipes/tape.png">
             </div>
         </div>
 
@@ -767,7 +765,7 @@
                 <li>in a large bowl, use a hand/stand mixer to cream the 1/2 cup butter, 1/2 cup vegetable shortening, and 2 cups sugar until smooth</li>
                 <li>add in the 5 large egg yolks one at a time, mixing until incorporated each time</li>
                 <li>in a small bowl, mix 1 cup buttermilk, 1 tsp vanilla extract, and 1 tsp baking soda</li>
-                <li>into the large bowl, sift 1/2 cup and 1/4 of the buttermilk mixture at a time, mixing until incorperated each time. repeat until all 2 cups of flour and all buttermilk mixture has been added</li>
+                <li>into the large bowl, add 1/2 cup flour and 1/4 of the buttermilk mixture at a time, mixing until incorperated each time. repeat until all 2 cups of flour and all buttermilk mixture has been added</li>
                 <li>beat the egg whites with a hand/stand mixer until soft peaks are formed</li>
                 <li>fold 1/4 of egg whites into the batter at a time, until all egg whites have been added</li>
                 <li>gently fold in the 1 cup chopped pecans and 1/2 cup coconut flakes</li>
@@ -849,11 +847,7 @@
                 <li><a target="_blank" href="https://sallysbakingaddiction.com/triple-chocolate-layer-cake/#tasty-recipes-68103">original recipe</a></li>
             </ul>
             <div class="recipe-img-wrapper">
-                <img class="tl-tape" src="images/recipes/tape.png">
-                <img class="tr-tape" src="images/recipes/tape.png">
                 <img class="recipe-img" src="images/recipes/chocolate_cake.jpeg" alt="Chocolate Cake">
-                <img class="bl-tape" src="images/recipes/tape.png">
-                <img class="br-tape" src="images/recipes/tape.png">
             </div>
             
         </div>
@@ -1083,7 +1077,7 @@
             </ol>
             <div class="list-title">Cookie Instructions:</div>
             <ol class="instruction-list">
-                <li>while the dough is resting, make the topping. sift the 132g flour with the 132g powdered sugar in a bowl, add the 132g vegetable shortening and mix with your hands until it forms a smooth and evenly combined dough</li>
+                <li>while the dough is resting, make the topping. add the 132g flour and 132g powdered sugar in a bowl. add the 132g vegetable shortening and mix with your hands until it forms a smooth and evenly combined dough</li>
                 <li>divide the topping dough portions proportional to how you want to flavor them. add in your desired flavoring, and hand knead until combined
                     <ul><li class="note">this recipe makes 10 conchas, so portion your flavorings accordingly. it will also be useful to measure the overall dough weight before dividing</li></ul>
                 </li>
@@ -1135,7 +1129,7 @@
                     <li class="note">do this well ahead of time, you want this room temp by the time the cookies are done</li></ul></li>
                 <li>beat 175g butter, 100g caster sugar, 1 tsp vanilla extract and 1/4 tsp salt together until creamy</li>
                 <li>beat in 2 egg yolks until combined</li>
-                <li>in a separate bowl, sift together 200g flour, 150g cornstarch and 1 & 1/2 tsp baking powder. add to butter mixture and knead until fully combined</li>
+                <li>in a separate bowl, add 200g flour, 150g cornstarch and 1 & 1/2 tsp baking powder. add to the butter mixture and knead until fully combined</li>
                 <li>preheat the oven to 350F. roll out dough to 1/4in thickness, cut into 2.5in diameter circles, and bake for 9-14 minutes or until edges are slightly golden</li>
                 <li>once the cookies and dulce de leche are cooled down, flip half the cookies upside down. whisk dulce de leche in a bowl to loosen it, and fill a piping bag with a smooth nozzle</li>
                 <li>pipe a dollop of dulce de leche onto the flipped cookies, leaving a border of about half a 1/4in. place an unflipped biscuit on top and press down gently until dulce the leche appears on the sides</li>
@@ -1246,11 +1240,7 @@
                 <li><a target="_blank" href="https://bellyfull.net/chicken-alfredo-recipe/">original recipe</a></li>
             </ul>
             <div class="recipe-img-wrapper">
-                <img class="tl-tape" src="images/recipes/tape.png">
-                <img class="tr-tape" src="images/recipes/tape.png">
                 <img class="recipe-img" src="images/recipes/chicken_alfredo.JPEG" alt="Chicken Fettuccine Alfredo">
-                <img class="bl-tape" src="images/recipes/tape.png">
-                <img class="br-tape" src="images/recipes/tape.png">
             </div>
         </div>
 
@@ -1315,11 +1305,7 @@
                 <li>the olive spread i use is: 3 parts black olives, 1 part green olives, 1 part pepperoncini, all mixed and chopped up</li>
             </ul>
             <div class="recipe-img-wrapper">
-                <img class="tl-tape" src="images/recipes/tape.png">
-                <img class="tr-tape" src="images/recipes/tape.png">
                 <img class="recipe-img" src="images/recipes/serious_sandwich.JPEG" alt="Serious Sandwich">
-                <img class="bl-tape" src="images/recipes/tape.png">
-                <img class="br-tape" src="images/recipes/tape.png">
             </div>
         </div>
 
@@ -1396,10 +1382,10 @@
                     you should pack brown sugar into your measuring cup to get the final measurement.
                     this is the opposite of what you do for flour, so don't get them confused!
                 </li>
-                <li><b>sifting</b> - i recommend always sifting "clumpy" dry ingredients.
+                <!-- <li><b>sifting</b> - i recommend always sifting "clumpy" dry ingredients.
                     that includes flour, powdered sugar, corn starch, baking powder, and cocoa powder.
                     its simple but helps a lot by evenly distributing the ingredient.
-                </li>
+                </li> -->
                 <li><b>separating eggs</b> - when separating eggs, i like to use the 3 bowl method:
                     use one bowl for collecting egg yolks, one collecting egg whites, and one empty bowl.
                     begin by cracking one egg and hold over the empty bowl.
@@ -1505,10 +1491,10 @@
     </div>
     
 
-    <div id="button-container">
-        <button id="previous-recipe-button">previous recipe</button>
-        <button id="table-contents-button">table of contents</button>
-        <button id="next-recipe-button">next recipe</button>
+    <div id="bot-buttons" class="button-container">
+        <button class="previous-recipe-button">◀</button>
+        <button class="table-contents-button">table of contents</button>
+        <button class="next-recipe-button">▶</button>
     </div>
 </div>
 

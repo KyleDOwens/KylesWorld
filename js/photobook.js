@@ -26,6 +26,10 @@ window.addEventListener("resize", () => {
     reorganizeMasonry(currentTrip);
 });
 
+window.addEventListener("popstate", (e) => {
+    window.location.reload();
+});
+
 /**
  * Apply a randomized margin to each photo window to make them not perfectly aligned
  */

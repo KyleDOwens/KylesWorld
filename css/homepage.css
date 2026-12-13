@@ -70,7 +70,7 @@
     margin: 0;
 }
 .site-link,
-#site-map .faint-text {
+#site-map .horizontal-group .faint-text {
     margin: auto 0;
     height: 35px;
     line-height: 35px;

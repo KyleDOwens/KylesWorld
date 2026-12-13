@@ -15,7 +15,7 @@ window.addEventListener("load", () => {
     saveOriginalOrganizaton();
     setActiveTrip(currentTrip);
 
-    // reorganize photos only when they are gully loaded.
+    // reorganize photos only when they are fully loaded.
     onFullWrapperLoad(getTripWrapperFromId(currentTrip)).then(() => {
         reorganizeMasonry(currentTrip);
         allowSectionSwitching = true;
@@ -27,8 +27,18 @@ window.addEventListener("resize", () => {
 });
 
 window.addEventListener("popstate", (e) => {
-    window.location.reload();
+    parseUrl();
+    setActiveTrip(currentTrip);
 });
+
+document.querySelectorAll(".city-link").forEach((link) => link.addEventListener("click", (e) => {
+    e.preventDefault();
+    let citySection = document.getElementById(link.dataset.cityId)
+    console.log(link.dataset.cityId)
+    console.log(citySection)
+    citySection.scrollIntoView({ behavior: "smooth" });
+}));
+
 
 /**
  * Apply a randomized margin to each photo window to make them not perfectly aligned

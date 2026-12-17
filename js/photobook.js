@@ -34,8 +34,6 @@ window.addEventListener("popstate", (e) => {
 document.querySelectorAll(".city-link").forEach((link) => link.addEventListener("click", (e) => {
     e.preventDefault();
     let citySection = document.getElementById(link.dataset.cityId)
-    console.log(link.dataset.cityId)
-    console.log(citySection)
     citySection.scrollIntoView({ behavior: "smooth" });
 }));
 

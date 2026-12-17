@@ -202,121 +202,231 @@
                     <!-- ================================================ --->
                     <div id="sheet-overlay">
                         <!-- This is where the page-specific content is inserted -->
-                        <style>
-    #construction-window {
-        width: 100%;
-        max-width: fit-content;
-        height: fit-content;
-        margin: 0;
-    }
-    .construction-wrapper {
-        position: relative;
-        margin: 10px;
-        margin-top: 0;
-        width: 787px;
-        height: 307px;
-
-        overflow: hidden;
-    }
-    #construction-window img {
-        position: absolute;
-        display: block;
-    }
-</style>
-<div class="embedded-window" id="construction-window">
+                        <div class="embedded-window" id="guide-window">
     <div class="embedded-title">
-        Construction Zone!
+        Art Gallery
     </div>
-    <div class="construction-wrapper">
-        <div class="construction">
-            <!-- Top Barrel chain -->
-            <img style="top: 35px; left: -10px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 20px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 50px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 80px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 110px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 140px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 170px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 200px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 230px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 230px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 230px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 230px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 230px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 230px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 230px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 230px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 260px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 290px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 320px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 350px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 380px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 410px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 440px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 470px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 500px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 530px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 560px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 590px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 620px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 650px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 680px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 710px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 35px; left: 740px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
+    <div class="window-container">
+        <p>
+            this is the page to show off some of the art i have made!
+            i mostly do ceramic handbuilding pieces, but have dabbled in some other stuff.
+            i also consider this website a piece of art, but no point in showing it off here ;)
+        </p>
+        <p>
+            (this page is heavily under construction - i've only uploaded what i have photos on-hand for, more will be coming soon)
+        </p>
+        <p>
+            enjoy the art gallery!
+        </p>
+            gallery map:
+            <ul style="margin-top: 0;" id="exhibit-map">
+                <li><a class="exhibit-link" data-exhibit-id="ceramics" href="javascript:void(0);">ceramics</a></li>
+                <li><a class="exhibit-link" data-exhibit-id="glassblowing" href="javascript:void(0);">glassblowing</a></li>
+                <li><a class="exhibit-link" data-exhibit-id="crochet" href="javascript:void(0);">crochet</a></li>
+            </ul>
+    </div>
+</div>
+    
+<div id="gallery-wrapper">
 
-            <!-- Bottom Barrel chain -->
-            <img style="top: 225px; left: -10px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 20px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 50px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 80px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 110px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 140px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 170px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 200px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 230px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 230px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 230px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 230px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 230px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 230px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 230px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 230px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 260px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 290px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 320px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 350px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 380px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 410px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 440px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 470px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 500px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 530px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 560px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 590px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 620px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 650px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 680px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 710px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
-            <img style="top: 225px; left: 740px; width: auto;" src="images/construction/under_construction22.gif"><!-- barrel -->
+    <!-- #region CERAMICS -->
+    <div class="embedded-window" id="ceramics">
+        <div class="embedded-title">Ceramics</div>
 
-            <!-- Pikachu -->
-            <img style="top: 95px; left: -20px; width: 220px;" src="images/construction/under_construction17.gif"><!-- pikachu -->
-            <img style="top: 95px; left: 130px; width: 220px;" src="images/construction/under_construction17.gif"><!-- pikachu -->
-            <img style="top: 95px; left: 280px; width: 220px;" src="images/construction/under_construction17.gif"><!-- pikachu -->
-            <img style="top: 95px; left: 430px; width: 220px;" src="images/construction/under_construction17.gif"><!-- pikachu -->
-            <img style="top: 95px; left: 580px; width: 220px;" src="images/construction/under_construction17.gif"><!-- pikachu -->
+        <div class="exhibit-content">
+            <div class="art-wrapper">
+                <div class="img-wrapper"><img class="art-img" src="./images/art/ceramics_frog.jpeg" alt="Ceramic Frog Salt Bowl" decoding="async"></div>
+                <div class="caption-wrapper">
+                    <div class="art-placard">
+                        <div class="art-title">Frogg</div>
+                        <div class="art-caption">Frog-shaped salt bowl with tongue spoon. Pinch pot form. Named after my childhood Webkinz "frogg."</div>
+                    </div>
+                </div>
+            </div>
 
-            <!-- Top Banner -->
-            <img style="top: 20px; left: 0; width: 106px; height:11px" src="images/construction/under_construction25.gif"><!-- banner -->
-            <img style="top: 0; left: 106px;"src="images/construction/under_construction5.gif"><!-- banner w/ text & gif -->
-            <img style="top: 20px; left: 681px; width: 106px; height:11px" src="images/construction/under_construction25.gif"><!-- banner -->
-            
-            <!-- Bottom Banner -->
-            <img style="top: 290px; left: 0; width: 106px; height:11px" src="images/construction/under_construction25.gif"><!-- banner -->
-            <img style="top: 270px; left: 106px;"src="images/construction/under_construction5.gif"><!-- banner w/ text & gif -->
-            <img style="top: 290px; left: 681px; width: 106px; height:11px" src="images/construction/under_construction25.gif"><!-- banner -->
+            <div class="art-wrapper">
+                <div class="img-wrapper"><img class="art-img" src="./images/art/ceramics_van.jpeg" alt="Ceramic Van Butter Tray" decoding="async"></div>
+                <div class="caption-wrapper">
+                    <div class="art-placard">
+                        <div class="art-title">Hippie Van</div>
+                        <div class="art-caption">Mint green Volkswagen Bus butter tray. Slab form. Holds my room temperature butter for baking.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-wrapper">
+                <div class="img-wrapper"><img class="art-img" src="./images/art/ceramics_espresso.jpeg" alt="Ceramic Espresso Cup" decoding="async"></div>
+                <div class="caption-wrapper">
+                    <div class="art-placard">
+                        <div class="art-title">Espresso Cup</div>
+                        <div class="art-caption">Espresso cup, pink and orange on white. Thrown. Made for my wonderful sister.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- <div class="art-wrapper">
+                <div class="img-wrapper"><img class="art-img" src="./images/photobook/japan/kumamoto_ramen.JPEG" alt="Kumamoto" decoding="async"></div>
+                <div class="caption-wrapper">
+                    <div class="art-placard">
+                        <div class="art-title">Wheel Throwing</div>
+                        <div class="art-caption">Capture of Kyle throwing on the wheel.</div>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- <div class="art-wrapper">
+                <div class="img-wrapper"><img class="art-img" src="./images/photobook/japan/kumamoto_ramen.JPEG" alt="Kumamoto" decoding="async"></div>
+                <div class="caption-wrapper">
+                    <div class="art-placard">
+                        <div class="art-title">Fish Chimes</div>
+                        <div class="art-caption">Fish wind chimes. Thrown and handbuilt. An exploration of sound. Interlocking cups tied together with string to form a wind chime.</div>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- <div class="art-wrapper">
+                <div class="img-wrapper"><img class="art-img" src="./images/photobook/japan/kumamoto_ramen.JPEG" alt="Kumamoto" decoding="async"></div>
+                <div class="caption-wrapper">
+                    <div class="art-placard">
+                        <div class="art-title">Gluggle Jug</div>
+                        <div class="art-caption">Gluggle jug in the shape of a fish. Coil form. An exploration of sound. Holds water and makes bubbling noises when pouring.</div>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- <div class="art-wrapper">
+                <div class="img-wrapper"><img class="art-img" src="./images/photobook/japan/kumamoto_ramen.JPEG" alt="Kumamoto" decoding="async"></div>
+                <div class="caption-wrapper">
+                    <div class="art-placard">
+                        <div class="art-title">Hungry Hungry Caterpillar</div>
+                        <div class="art-caption">Hungry Hungry Caterpillar dipping bowls. Combined thrown bowls.</div>
+                    </div>
+                </div>
+            </div> -->
+
+            <div class="art-wrapper">
+                <div class="img-wrapper"><img class="art-img" src="./images/art/ceramics_thrown.jpeg" alt="Kumamoto" decoding="async"></div>
+                <div class="caption-wrapper">
+                    <div class="art-placard">
+                        <div class="art-title">Thrown Forms</div>
+                        <div class="art-caption">Collection of various thrown pieces. No specific theme. First pieces ever thrown.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-wrapper">
+                <div class="img-wrapper"><img class="art-img" src="./images/art/ceramics_lighthouse.jpeg" alt="Ceramics Lighthouse Lantern" decoding="async"></div>
+                <div class="caption-wrapper">
+                    <div class="art-placard">
+                        <div class="art-title">Lighthouse</div>
+                        <div class="art-caption">Lighthouse lantern. Pinch pot form. Glows from the windows when placed over a tealight. My first ever ceramics project.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- #endregion CERAMICS -->
+
+
+
+
+
+
+    <!-- #region GLASSBLOWING -->
+    <div class="embedded-window" id="glassblowing">
+        <div class="embedded-title">Glassblowing</div>
+
+        <div class="exhibit-content">
+
+            <div class="art-wrapper">
+                <div class="img-wrapper"><img style="transform: scale(0.95);" class="art-img" src="./images/art/glassblowing_globe.jpeg" alt="Kumamoto" decoding="async"></div>
+                <div class="caption-wrapper">
+                    <div class="art-placard">
+                        <div class="art-title">Fiesta Globe</div>
+                        <div class="art-caption">Glass ornament in fiesta colors. Glassblown. Made by me at my 25th birthday celebration.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- <div class="art-wrapper">
+                <div class="img-wrapper"><img class="art-img" src="./images/photobook/japan/kumamoto_ramen.JPEG" alt="Kumamoto" decoding="async"></div>
+                <div class="caption-wrapper">
+                    <div class="art-placard">
+                        <div class="art-title">Glassblowing</div>
+                        <div class="art-caption">Capture of Kyle glassblowing.</div>
+                    </div>
+                </div>
+            </div> -->
+        </div>
+        
+    </div>
+    <!-- #endregion GLASSBLOWING -->
+
+
+
+
+
+
+
+    <!-- #region CROCHET -->
+    <div class="embedded-window" id="crochet">
+        <div class="embedded-title">Crochet</div>
+
+        <div class="exhibit-content">
+            <div class="art-wrapper">
+                <div class="img-wrapper"><img class="art-img" src="./images/art/crochet_blanket.jpeg" alt="Kumamoto" decoding="async"></div>
+                <div class="caption-wrapper">
+                    <div class="art-placard">
+                        <div class="art-title">Sun, Moon, Stars</div>
+                        <div class="art-caption">Granny square blanket. Crocheted. Alternating pattern of over 100 sun, moon, and star granny squares.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-wrapper">
+                <div class="img-wrapper"><img class="art-img" src="./images/art/crochet_bass.jpeg" alt="Kumamoto" decoding="async"></div>
+                <div class="caption-wrapper">
+                    <div class="art-placard">
+                        <div class="art-title">Bass Pro Pillow</div>
+                        <div class="art-caption">Bass-shaped pillow. Crocheted. Part of a pair, one gifted to my grandparents, one kept for myself.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-wrapper">
+                <div class="img-wrapper"><img class="art-img" src="./images/art/crochet_fruits.jpeg" alt="Kumamoto" decoding="async"></div>
+                <div class="caption-wrapper">
+                    <div class="art-placard">
+                        <div class="art-title">Devil Fruit Bowl</div>
+                        <div class="art-caption">Bowl of devil fruits. Crocheted. Contains the Gum-Gum, Ope-Ope, Flame-Flame, Flower-Flower, Mochi-Mochi, and Tremor-Tremor fruit.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-wrapper">
+                <div class="img-wrapper"><img class="art-img" src="./images/art/crochet_junimo.jpeg" alt="Kumamoto" decoding="async"></div>
+                <div class="caption-wrapper">
+                    <div class="art-placard">
+                        <div class="art-title">Junimo</div>
+                        <div class="art-caption">Junimo from Stardew Valley and matching stardrop. Crocheted. Made for my friend Macy.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="art-wrapper">
+                <div class="img-wrapper"><img class="art-img" src="./images/art/crochet_bomb.jpeg" alt="Kumamoto" decoding="async"></div>
+                <div class="caption-wrapper">
+                    <div class="art-placard">
+                        <div class="art-title">Bomb</div>
+                        <div class="art-caption">Bomb with pom-pom. Crocheted. Does not actually explode.</div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
+    <!-- #endregion CROCHET -->
+
 </div>
                     </div>
                 </div>
@@ -369,6 +479,6 @@
 
 
     <script src="js/base.js"></script>
-    <!-- REPLACEME_SCRIPT -->
+    <script type="module" src="js/art.js"></script>
     <!-- REPLACEME_EXTRASCRIPT -->
 </body>

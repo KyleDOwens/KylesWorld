@@ -9,14 +9,14 @@
 let lastObsessionUpdate = new Date(2026, 9-1, 1);
 let obsessionCycle = [
     ["frou frou", "details", "./images/music/favorites/froufrou_details.jpg"],
-    ["HYUKOH, 落日飛車 Sunset Rollercoaster", "AAA", "./images/music/2024/hyukoh_aaa.jpg"],
     ["circa survive", "juturna", "./images/music/favorites/circasurvive_juturna.jpg"],
     ["kate bollinger", "songs from a thousand frames of mind", "./images/music/2024/katebollinger_songsfromathousandframesofmind.jpg"],
-    ["james ivy", "the seams", "./images/music/2026/jamesivy_theseams.jpg"],
+    ["HYUKOH, 落日飛車 Sunset Rollercoaster", "AAA", "./images/music/2024/hyukoh_aaa.jpg"],
     ["wilco", "yankee hotel foxtrot", "./images/music/favorites/wilco_yankeehotelfoxtrot.jpg"],
-    ["tapir", "the seams", "./images/music/2026/tapir_thepilgrimtheirgodthekingofmydecrepitmountain.jpg"],
     ["jeff rosenstock", "HELLMODE", "./images/music/2026/jeffrosenstock_hellmode.jpg"],
     ["john roseboro", "va va voom", "./images/music/2026/johnroseboro_vavavoom.jpg"],
+    ["tapir", "the pilgrim, their god and the king of my decrepit mountain", "./images/music/2026/tapir_thepilgrimtheirgodthekingofmydecrepitmountain.jpg"],
+    ["james ivy", "the seams", "./images/music/2026/jamesivy_theseams.jpg"],
 ];
 
 function getObsession() {

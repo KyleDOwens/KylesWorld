@@ -109,7 +109,7 @@ function normalizeName(name) {
  * @param {*} row The HTML to get the restaurant name from
  */
 function getRowNormalizedName(row) {
-    let name = row.cells[tableColNameToIndex("Name")].innerText;
+    let name = row.cells[tableColNameToIndex("Name")].textContent;
     return normalizeName(name);
 }
 
@@ -258,7 +258,7 @@ function extractFilters(multiSelect) {
     for (let option of multiOptions) {
         let selected = option.children[0].children[0].checked;
         if (selected) {
-            filters.push(option.innerText.trim().toLowerCase());
+            filters.push(option.textContent.trim().toLowerCase());
         }
     }
 
@@ -270,12 +270,7 @@ function extractFilters(multiSelect) {
  * @param {string} name The restaurant to check
  * @returns Boolean true/false
  */
-function passesMenuFilters(name) {
-    // Extract filter values from the HTML elements
-    let visitedFilters = extractFilters(document.getElementById("visited-filter"));
-    let cuisineFilters = extractFilters(document.getElementById("cuisine-filter"));
-    let ratingFilters = extractFilters(document.getElementById("rating-filter"));
-
+function passesMenuFilters(name, visitedFilters, cuisineFilters, ratingFilters) {
     // Get values of restaurant
     let visited = (restaurants[name]["visited"] === "") ? "unvisited" : "visited";
     let cuisines = restaurants[name]["cuisine"].split(" / ");
@@ -303,6 +298,11 @@ function applyFilters(initialCall = false) {
         stopHighlightTimer();
     }
 
+    // Extract current filter selections
+    let visitedFilters = extractFilters(document.getElementById("visited-filter"));
+    let cuisineFilters = extractFilters(document.getElementById("cuisine-filter"));
+    let ratingFilters = extractFilters(document.getElementById("rating-filter"));
+
     // Check if each restaurant passes the filters
     let table = document.getElementById("restaurant-table-body");
     for (let row of table.rows) {
@@ -315,7 +315,7 @@ function applyFilters(initialCall = false) {
         }
 
         // Show restaurant if it passes the filters, else hide it
-        if (passesMenuFilters(name)) {
+        if (passesMenuFilters(name, visitedFilters, cuisineFilters, ratingFilters)) {
             shownCheckbox.checked = true;
         }
         else {
@@ -330,7 +330,7 @@ function applyFilters(initialCall = false) {
     }
 
     // Encode new filters into URL
-    encodeUrl();
+    encodeUrl(initialCall);
 }
 //#endregion APPLYING_FILTERS
 
@@ -422,7 +422,6 @@ anyCheckboxes.forEach(anyCheckbox => anyCheckbox.addEventListener("click", funct
     }
 
     applyFilters()
-    updateAllMarkersShown();
 }));
 
 /**
@@ -530,7 +529,7 @@ function encodeRandom() {
     return bitString;
 }
 
-function encodeUrl() {
+function encodeUrl(initialCall = false) {
     let newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
 
     // Get bit strings representing the state
@@ -556,7 +555,12 @@ function encodeUrl() {
     }
     
     // Set the encoding as the new URL and copy to clipboard
-    window.history.pushState({ path: newUrl }, '', newUrl);
+    if (initialCall) {
+        window.history.replaceState({ path: newUrl }, '', newUrl);
+    }
+    else {
+        window.history.pushState({ path: newUrl }, '', newUrl);
+    }
 }
 
 /**
@@ -783,18 +787,21 @@ function updateActiveSortButton(activeButton) {
  * @param {*} colName the table column header string
  * @returns index value of that column
  */
+let nameToIndexCache = null;
 function tableColNameToIndex(colName) {
-    let tableHeader = document.getElementById("restaurant-table-header");
-    let index = 0;
-
-    for (let child of tableHeader.rows[0].children) {
-        if (normalizeName(child.innerText) == normalizeName(colName)) {
-            return index;
+    // Initialize cache if first call
+    if (!nameToIndexCache) {
+        nameToIndexCache = {};
+        let tableHeader = document.getElementById("restaurant-table-header");
+        let index = 0;
+        for (let child of tableHeader.rows[0].children) {
+            nameToIndexCache[normalizeName(child.textContent)] = index;
+            index++;
         }
-        index++;
     }
 
-    return -1;
+    // Obtain index from name cache
+    return nameToIndexCache[normalizeName(colName)] ?? -1;
 }
 
 /**

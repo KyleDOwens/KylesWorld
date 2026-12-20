@@ -102,7 +102,7 @@ with open(f"{BUILD_DIR}/restaurants.html", "r") as input_file:
     input_html = input_file.read()
 
 leaflet_script = '<script src="js/leaflet.js"></script>'
-leaflet_link = '<link rel="stylesheet" href="css/leaflet.css"/>'
+leaflet_link = '<link rel="stylesheet" href="css/leaflet.css"/><link rel="preconnect" href="https://tile.openstreetmap.org">'
 output_html = input_html.replace("<!-- REPLACEME_EXTRASCRIPT -->", leaflet_script)
 output_html = output_html.replace("<!-- REPLACEME_EXTRALINK -->", leaflet_link)
 

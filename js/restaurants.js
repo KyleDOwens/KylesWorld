@@ -347,10 +347,6 @@ function initializeFilters() {
     allCheckboxes.forEach(checkbox => {
         checkbox.checked = true;
     });
-
-    allCheckboxes[allCheckboxes.length - 4].checked = false;
-    allCheckboxes[allCheckboxes.length - 3].checked = false;
-    allCheckboxes[allCheckboxes.length - 2].checked = false;
 }
 
 /**
